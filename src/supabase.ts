@@ -1,4 +1,3 @@
-// src/supabase.ts (or .js)
 import { createClient } from "@supabase/supabase-js";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
@@ -6,8 +5,8 @@ const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
-    persistSession: true,        // ✅ keeps session after refresh
-    autoRefreshToken: true,      // ✅ refresh tokens automatically
-    detectSessionInUrl: true,    // ✅ handles OAuth if you ever use it
+    persistSession: true,
+    autoRefreshToken: true,
+    detectSessionInUrl: true,
   },
 });

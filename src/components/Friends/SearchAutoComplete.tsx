@@ -19,7 +19,6 @@ export default function SearchAutocomplete({ onSearchResults }: Props) {
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // dropdown suggestions
   const [results, setResults] = useState<any[]>([]);
 
   const navigate = useNavigate();
@@ -144,20 +143,6 @@ export default function SearchAutocomplete({ onSearchResults }: Props) {
           </li>
         )}
       />
-
-      {/* ----------------------------------------
-         Example: render FULL search results
-      ---------------------------------------- */}
-      {/* {searchResults.length > 0 && (
-        <Box sx={{ mt: 2 }}>
-          <strong>Search results:</strong>
-          {searchResults.map((user) => (
-            <Box key={user.id}>
-              {user.first_name} {user.last_name}
-            </Box>
-          ))}
-        </Box>
-      )} */}
     </>
   );
 }

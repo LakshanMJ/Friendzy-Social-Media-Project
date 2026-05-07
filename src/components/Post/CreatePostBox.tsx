@@ -6,7 +6,7 @@ import LocationPinIcon from '@mui/icons-material/LocationPin';
 import LocalOfferIcon from '@mui/icons-material/LocalOffer';
 import MyLocationIcon from '@mui/icons-material/MyLocation';
 import { useAuth } from "../../context/AuthContext";
-import { LocationCard } from "./LocationCard";
+import LocationCard  from "./LocationCard";
 import { supabase } from "../../supabase";
 import FriendTagger from "./FriendTagger";
 
@@ -36,7 +36,6 @@ const CreatePostBox = ({ loggedInUser, onPostCreated }: any) => {
     const selectedFiles = Array.from(e.target.files);
 
     setImages((prev) => {
-      // limit total images to 4
       const combined = [...prev, ...selectedFiles];
       return combined.slice(0, 4);
     });

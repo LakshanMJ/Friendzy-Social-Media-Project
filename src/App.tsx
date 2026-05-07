@@ -1,5 +1,6 @@
 import { Routes, Route, useLocation } from "react-router-dom";
-import { Sidebar } from "./components/Layout/Sidebar";
+// import { Sidebar } from "./components/Layout/Sidebar";
+import Sidebar from "./components/Layout/Sidebar";
 import { Header } from "./components/Layout/Header";
 import Profile from "./components/Profile/Profile";
 import ProtectedRoute from "./components/Auth/ProtectedRoute";

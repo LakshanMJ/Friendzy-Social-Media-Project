@@ -38,7 +38,6 @@ const PostCard = ({ loggedInUser, post, onCommentAdded }: any) => {
 
   const likePost = async (postId, userId) => {
 
-    // Check if user already liked
     const { data: existing } = await supabase
       .from("post_likes")
       .select("id")
@@ -46,14 +45,12 @@ const PostCard = ({ loggedInUser, post, onCommentAdded }: any) => {
       .eq("user_id", userId)
       .maybeSingle();
 
-    // If exists → unlike
     if (existing) {
       await supabase
         .from("post_likes")
         .delete()
         .eq("id", existing.id);
     }
-    // If not exists → like
     else {
       await supabase.from("post_likes").insert([
         {
@@ -63,7 +60,6 @@ const PostCard = ({ loggedInUser, post, onCommentAdded }: any) => {
       ]);
     }
 
-    // Get updated like list
     const { data: updated } = await supabase
       .from("post_likes")
       .select("user_id")
@@ -95,7 +91,7 @@ const PostCard = ({ loggedInUser, post, onCommentAdded }: any) => {
           .from("comments")
           .select("*, user:profiles(id, first_name, last_name, avatar)")
           .eq("post_id", post.id)
-          .order("created_at", { ascending: true }); // oldest first
+          .order("created_at", { ascending: true });
 
         if (error) throw error;
         setComments(data ?? []);

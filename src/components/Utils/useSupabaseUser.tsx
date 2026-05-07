@@ -6,7 +6,6 @@ export default function useSupabaseUser() {
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
-    // Load once
     supabase.auth.getUser().then(({ data }) => setUser(data.user));
 
     // check for auth changes

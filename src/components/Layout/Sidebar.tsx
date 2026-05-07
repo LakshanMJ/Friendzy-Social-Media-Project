@@ -11,7 +11,6 @@ const Sidebar = ({ collapsed }: any) => {
   const [selected, setSelected] = useState("Notifications");
   const navigate = useNavigate();
 
-  // Sidebar items
   const items = [
     { name: "Notifications", icon: <NotificationsIcon /> },
     { name: "Messages", icon: <MessageIcon /> },

@@ -8,8 +8,8 @@ export const createPost = async (post: any) => {
     },
     body: JSON.stringify({
       ...post,
-      likes: [],      // initialize likes array
-      comments: []    // initialize comments array
+      likes: [],
+      comments: []
     }),
   });
 
@@ -63,7 +63,6 @@ export const fetchPostById = async (postId: string | number) => {
 //   return updatedLikes;
 // };
 
-
 export const addComment = async (postId: number, comment: any) => {
   const res = await fetch(`${BASE_URL}/posts/${postId}`);
   const post = await res.json();
@@ -79,7 +78,6 @@ export const addComment = async (postId: number, comment: any) => {
   return updatedComments;
 };
 
-// Update user photo
 export const updateUserPhoto = async (userId: string, photo: string): Promise<any> => {
   console.log(userId, 'userId')
   const response = await fetch(`${BASE_URL}/users/${userId}`, {
@@ -94,7 +92,7 @@ export const updateUserPhoto = async (userId: string, photo: string): Promise<an
     throw new Error("Failed to update photo");
   }
 
-  return response.json(); // returns the updated user object
+  return response.json();
 };
 
 export const fetchUsers = async () => {
@@ -127,7 +125,7 @@ export const fetchPlaces = async (query: string): Promise<any[]> => {
   if (!res.ok) throw new Error("Failed to fetch places");
 
   const data = await res.json();
-  return data.features ?? []; // ✅ always return array
+  return data.features ?? [];
 };
 
 
@@ -157,11 +155,9 @@ const handleRes = async (res: Response) => {
 
 /* ================= APIs ================= */
 
-// 🔥 THIS ONE RETURNS "THE OTHER USER"
 export const getMyConversations = async (
   loggedInUserId: string
 ): Promise<any[]> => {
-  // 1. get conversations where logged-in user is a participant
   const conversations = await fetch(
     `${BASE_URL}/conversations`
   ).then(handleRes);

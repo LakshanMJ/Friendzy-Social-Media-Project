@@ -1,8 +1,8 @@
 import { ReactNode } from "react";
 
 export type UserProfile = {
-  auth: any; // Supabase user object
-  profile: any; // profile row from Supabase
+  auth: any;
+  profile: any;
 };
 
 export type AuthContextType = {

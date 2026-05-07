@@ -26,7 +26,6 @@ const FeaturedReals = ({ loggedInUser, letEdit }: any) => {
     const file = e.target.files?.[0];
     if (!file || !USER_ID) return;
 
-    // VALIDATION: Size (200MB = 200 * 1024 * 1024 bytes)
     const MAX_SIZE = 200 * 1024 * 1024;
     if (file.size > MAX_SIZE) {
       alert("Video is too large. Max size is 200MB.");
@@ -36,7 +35,6 @@ const FeaturedReals = ({ loggedInUser, letEdit }: any) => {
     try {
       setLoading(true);
 
-      // VALIDATION: Duration (Max 10 minutes = 600 seconds)
       const duration = await new Promise<number>((resolve, reject) => {
         const video = document.createElement('video');
         video.preload = 'metadata';

@@ -17,7 +17,6 @@ const Login = () => {
     setError("");
 
     try {
-      // Sign in with Supabase
       const { data: authData, error: loginError } = await supabase.auth.signInWithPassword({
         email,
         password,
@@ -28,7 +27,6 @@ const Login = () => {
         return;
       }
 
-      // Fetch the profile for the logged in user
       const { data: profileData, error: profileError } = await supabase
         .from("profiles")
         .select("*")
@@ -40,10 +38,9 @@ const Login = () => {
         return;
       }
 
-      // Save user + profile in the auth context
       loginUser({ auth: authData.user, profile: profileData });
 
-      navigate("/"); // redirect to home
+      navigate("/");
     } catch (err) {
       console.error(err);
       setError("Something went wrong. Try again.");

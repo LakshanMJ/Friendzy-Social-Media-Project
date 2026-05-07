@@ -44,7 +44,6 @@ const Register = () => {
         if (Object.keys(errors).length !== 0) return;
 
         try {
-            // Create supabase auth user
             const { data: authData, error: authError } =
                 await supabase.auth.signUp({
                     email: form.email.trim().toLowerCase(),
@@ -62,7 +61,6 @@ const Register = () => {
                 return;
             }
 
-            // Insert profile into your profiles table (UUID MUST MATCH)
             const { error: profileError } = await supabase.from("profiles").insert([
                 {
                     id: user.id,

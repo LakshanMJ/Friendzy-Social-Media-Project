@@ -70,11 +70,9 @@ const Friends = () => {
 
                         overflowY: 'auto',
 
-                        /* Firefox */
                         scrollbarWidth: 'thin',
                         scrollbarColor: '#888 transparent',
 
-                        /* Chrome / Edge / Safari */
                         '&::-webkit-scrollbar': {
                             width: '8px',
                         },
@@ -107,11 +105,9 @@ const Friends = () => {
 
                         overflowY: 'auto',
 
-                        /* Firefox */
                         scrollbarWidth: 'thin',
                         scrollbarColor: '#888 transparent',
 
-                        /* Chrome / Edge / Safari */
                         '&::-webkit-scrollbar': {
                             width: '8px',
                         },

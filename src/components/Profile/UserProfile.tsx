@@ -117,7 +117,6 @@ const UserProfile = () => {
         </Card>
       </Box>
 
-      {/* RIGHT CONTENT */}
       <Box sx={{ px: { xs: 1, sm: 2 } }}>
         <Typography
           sx={{
@@ -130,7 +129,6 @@ const UserProfile = () => {
           `${userProfile?.first_name} {userProfile?.last_name} - user`
         </Typography>
 
-        {/* STATS */}
         <Box
           sx={{
             display: "flex",
@@ -166,7 +164,6 @@ const UserProfile = () => {
           />
         </Box> */}
 
-        {/* POSTS */}
         <Box
           sx={{
             display: "flex",

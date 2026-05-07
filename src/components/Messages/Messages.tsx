@@ -11,8 +11,6 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { getMessages, getMyConversations, sendMessage } from "../../api/postsApis";
 
-/* ================= TYPES ================= */
-
 type ConversationThread = {
   id: string;
   conversationId: string;
@@ -27,8 +25,6 @@ type Message = {
   text: string;
   createdAt: string;
 };
-
-/* ================= COMPONENT ================= */
 
 export default function Messenger() {
   const { user } = useAuth();
@@ -69,7 +65,6 @@ export default function Messenger() {
 
   return (
     <Box sx={{ height: "100%", display: "flex" }}>
-      {/* SIDEBAR */}
       <Box sx={{ width: 300, borderRight: "1px solid #ddd" }}>
         {threads.map(t => (
           <Box
@@ -85,7 +80,6 @@ export default function Messenger() {
         ))}
       </Box>
 
-      {/* CHAT */}
       <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
         {!activeConversationId ? (
           <Typography sx={{ m: "auto" }}>
